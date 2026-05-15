@@ -1,0 +1,76 @@
+<h1>Admin dashboard</h1>
+
+<button id="createNewTicket" data-bind="click: function() { $('.formModal').attr('aria-hidden', 'false').show(); }">Create New Ticket</button>
+
+<div class="formModal", aria-hidden="true">
+    <form id="add_ticket_form">
+    <!-- ko if: editMode() -->
+        <h2>Edit ticket</h2>
+    <!-- /ko -->
+    <!-- ko ifnot: editMode() -->
+        <h2>New ticket</h2>
+    <!-- /ko -->
+        <label for="from_town">From</label>
+        <select id="from_town" name="from_town" data-bind="options: formSelectData().towns, optionsText: 'name', optionsValue: 'code', value: ticketToEdit() ? ticketToEdit().from_town : null"></select>
+        <label for="to_town">To</label>
+        <select id="to_town" name="to_town" data-bind="options: formSelectData().towns, optionsText: 'name', optionsValue: 'code', value: ticketToEdit() ? ticketToEdit().to_town : null"></select>
+        <label for="operator">Operator</label>
+        <select id="operator" name="operator" data-bind="options: formSelectData().operators, optionsText: 'name', optionsValue: 'code', value: ticketToEdit() ? ticketToEdit().operator : null"></select>
+        <label for="travel_type">Travel Type</label>
+        <select id="travel_type" name="travel_type" data-bind="options: formSelectData().travel_types, optionsText: 'travel_type', optionsValue: 'code', value: ticketToEdit() ? ticketToEdit().travel_type : null"></select>
+        <label for="price">Price</label>
+        <input type="number" step="0.01" id="price" name="price" data-bind="value: ticketToEdit() ? ticketToEdit().price : null">
+        <br>
+        <button data-bind="click: $root.getTimeAndPrice">Get Time and Price Range</button>
+        <!-- ko if: estimatedTime() -->
+            <p>Estimated Time: <span data-bind="text: estimatedTime().hours"></span> hours <span data-bind="text: estimatedTime().minutes"></span> minutes</p>
+        <!-- /ko -->
+        <!-- ko if: priceRange() -->
+            <p>Price Range: $<span data-bind="text: priceRange().min"></span> - $<span data-bind="text: priceRange().max"></span></p>
+        <!-- /ko -->
+        <label for="depart_time">Departure Time</label>
+        <input type="datetime-local" id="depart_time" name="depart_time" data-bind="value: ticketToEdit() ? ticketToEdit().depart_time : null">
+        <label for="est_hrs">Estimated Duration (hrs)</label>
+        <input type="number" id="est_hrs" name="est_hrs" data-bind="value: ticketToEdit() ? ticketToEdit().est_hrs : null">
+        <label for="est_mins">Estimated Duration (mins)</label>
+        <input type="number" id="est_mins" name="est_mins" data-bind="value: ticketToEdit() ? ticketToEdit().est_mins : null">
+        <label for="available_seats">Available Seats</label>
+        <input type="number" id="available_seats" name="available_seats" data-bind="value: ticketToEdit() ? ticketToEdit().available_seats : null">
+        <br>
+        <button type="submit" data-bind="click: editMode() ? updateTicket : addTicket">Save</button>
+        <button data-bind="click: closeModal">Close</button>
+    </form>
+</div>
+
+<h2>Available tickets (<span data-bind="text: tickets().length"></span>)</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Operator</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Departure Time</th>
+            <th>Estimated Arrival Time</th>
+            <th>Available Seats</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody data-bind="foreach: tickets">
+        <tr>
+            <td data-bind="text: operator_name"></td>
+            <td data-bind="text: from_town_name"></td>
+            <td data-bind="text: to_town_name"></td>
+            <td data-bind="text: travel_type_name"></td>
+            <td data-bind="text: price"></td>
+            <td data-bind="text: formatted_depart_time"></td>
+            <td data-bind="text: arrival_time"></td>
+            <td data-bind="text: available_seats"></td>
+            <td>
+                <button data-bind="click: $parent.editTicket">Edit</button>
+                <button data-bind="click: $parent.deleteTicket">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>

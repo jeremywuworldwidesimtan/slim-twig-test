@@ -1,0 +1,42 @@
+<h1>Calculate distance between towns</h1>
+<form action="" id="search_form" method="get">
+    <label for="from_dst">From:</label>
+    <select name="from_dst" id="from_dst" data-bind="options: towns, optionsText: 'name', optionsValue: 'code'">
+        <option value="">Select a town</option>
+    </select>
+    <label for="to_dst">To:</label>
+    <select name="to_dst" id="to_dst" data-bind="options: towns, optionsText: 'name', optionsValue: 'code'">
+        <option value="">Select a town</option>
+    </select>
+    <button type="submit">Calculate</button>
+</form>
+<!-- ko if: res -->
+    <p>Distance: <strong><span data-bind="text: res().distance"></span> mi</strong> (<span data-bind="text: res().distance_km"></span> km)</p>
+    <h2>Pricing:</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Mode of Transport</th>
+                <th>Estimated Time</th>
+                <th>Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Quickskip</td>
+                <td><span data-bind="text: res().quickskip_time.hours"></span> hours <span data-bind="text: res().quickskip_time.minutes"></span> minutes</td>
+                <td>$<span data-bind="text: res().quickskip_cost.min"></span> - $<span data-bind="text: res().quickskip_cost.max"></span></td>
+            </tr>
+            <tr>
+                <td>Flight</td>
+                <td><span data-bind="text: res().flight_time.hours"></span> hours <span data-bind="text: res().flight_time.minutes"></span> minutes</td>
+                <td>$<span data-bind="text: res().flight_cost.min"></span> - $<span data-bind="text: res().flight_cost.max"></span></td>
+            </tr>
+            <tr>
+                <td>Bus</td>
+                <td><span data-bind="text: res().bus_time.hours"></span> hours <span data-bind="text: res().bus_time.minutes"></span> minutes</td>
+                <td>$<span data-bind="text: res().bus_cost.min"></span> - $<span data-bind="text: res().bus_cost.max"></span></td>
+            </tr>
+        </tbody>
+    </table>
+<!-- /ko -->

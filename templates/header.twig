@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <title>papa louie pals</title>
+</head>
+<body>
+    <header>
+        <h1>papa louie pals</h1>
+        <nav>
+            <ul>
+                <li><a href="./">Home</a></li>
+                <li><a href="./calculator">Calculator</a></li>
+                <li><a href="./buy-tickets">Buy Tickets</a></li>
+                {% if session_user %}
+                    <li><a href="./admin">Admin</a></li>
+                    <li><a href="./logout">Logout</a></li>
+                {% else %}
+                <li><a href="./login">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    <main>

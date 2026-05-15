@@ -1,0 +1,40 @@
+<h1>Buy tickets</h1>
+
+<div data-bind="if: tickets().length === 0">
+    <p>No tickets available at the moment.</p>
+</div>
+
+<form action="">
+    <span>Search:</span>
+    <label for="from_town">From</label>
+    <select id="from_town" name="from_town" data-bind="options: formSelectData().towns, optionsText: 'name', optionsValue: 'code'"></select>
+    <label for="to_town">To</label>
+    <select id="to_town" name="to_town" data-bind="options: formSelectData().towns, optionsText: 'name', optionsValue: 'code'"></select>
+    <label for="travel_type">Travel Type</label>
+    <select id="travel_type" name="travel_type" data-bind="options: formSelectData().travel_types, optionsText: 'travel_type', optionsValue: 'code'"></select>
+    <label for="depart_date">Depart Date</label>
+    <input type="date" id="depart_date" name="depart_date" data-bind="value: formData().depart_date">
+    <button type="button" data-bind="click: searchTickets">Search</button>
+    <button type="button" data-bind="click: resetTickets">Reset</button>
+</form>
+
+<!-- ko if: tickets().length > 0 -->
+<div class="tickets-grid">
+    <!-- ko foreach: tickets -->
+        <div class="ticket">
+            <div class="ticket-header">
+                <div class="ticket-header-text">
+                    <p><span data-bind="text: operator_name"></span> - <span data-bind="text: travel_type_name"></span></p>
+                    <h2 data-bind="text: from_town_name + ' ➡️ ' + to_town_name"></h2>
+                </div>
+                <h2>$<span data-bind="text: price"></span></h2>
+            </div>
+            <h2><span data-bind="text: formatted_depart_time"></span></h2>
+            <p><strong>Duration:</strong> <span data-bind="text: est_hrs"></span>h<span data-bind="text: est_mins"></span>m</p>
+            <p><strong>Available Seats:</strong> <span data-bind="text: available_seats"></span></p>
+            <!-- Add a button to buy the ticket (functionality not implemented) -->
+            <button disabled>Buy Ticket</button>
+        </div>
+    <!-- /ko -->
+</div>
+<!-- /ko -->

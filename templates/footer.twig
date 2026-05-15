@@ -1,0 +1,12 @@
+    </main>
+    <footer>
+        <p>&copy; 2024 My Slim Twig App</p>
+    </footer>
+    <script src="./assets/js/jquery-3.7.1.min.js"></script>
+    <script src="./assets/js/knockout-3.5.1.min.js"></script>
+
+    {% for script in scripts %}
+		<script src=".{{ script }}"></script>
+    {% endfor %}
+</body>
+</html>

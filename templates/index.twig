@@ -1,0 +1,38 @@
+<form action="" id="search_form" method="get">
+    <label for="searchbar">Search:</label>
+    <input 
+        type="text" 
+        id="searchbar" 
+        name="search" 
+        data-bind="value: searchQuery, valueUpdate: 'afterkeydown'"
+    >
+    <button type="submit">Search</button>
+</form>
+<table>
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th data-bind="click: $root.sortByName">Name</th>
+            <th>Province</th>
+            <th data-bind="click: $root.sortByPopulation">Population</th>
+        </tr>
+    </thead>
+    
+    <!-- ko if: towns().length > 0 -->
+    <tbody data-bind="foreach: towns">
+        <tr >
+            <td data-bind="text: code"></td>
+            <td data-bind="text: name"></td>
+            <td data-bind="text: province"></td>
+            <td data-bind="text: formattedPopulation"></td>
+        </tr>
+    </tbody>
+    <!-- /ko -->
+    <!-- ko if: towns().length === 0 -->
+    <tbody>
+        <tr>
+            <td colspan="4">No towns found.</td>
+        </tr>
+    </tbody>
+    <!-- /ko -->
+</table>
